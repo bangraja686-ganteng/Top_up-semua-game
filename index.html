@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>RAJA STORE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:radial-gradient(circle,#081018,#02040a);
+  color:white;
+}
+header{
+  text-align:center;
+  padding:20px;
+  font-size:28px;
+  color:#00f0ff;
+  text-shadow:0 0 15px #00f0ff;
+}
+.container{padding:15px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+.game{
+  background:#0b1525;
+  padding:25px 10px;
+  border-radius:18px;
+  text-align:center;
+  font-weight:bold;
+  box-shadow:0 0 20px #00f0ff55;
+  cursor:pointer;
+  transition:.3s;
+}
+.game:hover{transform:scale(1.05)}
+
+.card{
+  background:#0b1525;
+  padding:15px;
+  border-radius:15px;
+  margin-top:15px;
+  box-shadow:0 0 20px #00f0ff55;
+}
+select,input,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  font-size:15px;
+}
+select,input{background:#111;color:white}
+button{
+  background:#00f0ff;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hidden{display:none}
+.summary{
+  background:#06101c;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>👑 RAJA STORE</header>
+
+<div class="container">
+
+<!-- PILIH GAME -->
+<div id="pageGame" class="grid">
+  <div class="game" onclick="pilihGame('FF')">🔥 FREE FIRE</div>
+  <div class="game" onclick="pilihGame('ML')">⚔️ MOBILE LEGENDS</div>
+  <div class="game" onclick="pilihGame('PUBG')">🎯 PUBG MOBILE</div>
+  <div class="game" onclick="pilihGame('COD')">🎮 COD MOBILE</div>
+  <div class="game" onclick="pilihGame('GENSHIN')">🌌 GENSHIN IMPACT</div>
+  <div class="game" onclick="pilihGame('DOMINO')">🀄 HIGGS DOMINO</div>
+  <div class="game" onclick="pilihGame('MAGIC')">🧙 MAGIC CHESS</div>
+  <div class="game" onclick="pilihGame('VALO')">🔫 VALORANT</div>
+</div>
+
+<!-- DIAMOND -->
+<div id="pageDiamond" class="card hidden">
+  <h3 id="judulGame"></h3>
+
+  <select id="diamond" onchange="showSummary()"></select>
+
+  <input id="idgame" type="number" placeholder="ID Game">
+  <input id="server" type="number" placeholder="Server (ML)" class="hidden">
+
+  <div id="summary" class="summary hidden"></div>
+
+  <label>Upload Bukti Pembayaran</label>
+  <input type="file" id="bukti">
+
+  <button onclick="kirimWA()">ORDER SEKARANG</button>
+</div>
+
+<div class="card">
+  <b>💳 Metode Pembayaran</b><br>
+  Dana: <b>082274006827</b><br>
+  Nama: <b>Raja Aulia</b>
+</div>
+
+</div>
+
+<script>
+const wa="6283153033854";
+let gameDipilih="";
+
+const harga={
+FF:[
+["10 DM","3000"],["20 DM","5000"],["50 DM","8000"],["70 DM","11000"],
+["100 DM","15000"],["120 DM","18000"],["140 DM","20000"],
+["150 DM","22000"],["170 DM","25000"],["210 DM","29000"],
+["250 DM","35000"],["280 DM","38000"],["300 DM","40000"],
+["350 DM","47000"],["425 DM","55000"],["500 DM","64000"],
+["720 DM","93000"],["1050 DM","130000"],
+["Membership Mingguan","30000"],["Mingguan x2","55000"]
+],
+ML:[
+["50 DM","15000"],["60 DM","19000"],["64+6 Bonus","20000"],
+["70+5 Bonus","23000"],["73+7 Bonus","25000"],
+["84+8 Bonus","27000"],["91+9 Bonus","29000"],
+["100+10 Bonus","31000"],["140 DM","40000"],
+["181+19 Bonus","55000"],["194+20 Bonus","58000"],
+["Weekly Pass","30000"],["Weekly x2","60000"]
+],
+PUBG:[["UC 60","15000"],["UC 325","75000"]],
+COD:[["CP 80","15000"],["CP 420","75000"]],
+GENSHIN:[["Welkin","75000"],["Genesis 300","80000"]],
+DOMINO:[["1B","65000"],["2B","120000"]],
+MAGIC:[["Diamond 100","20000"]],
+VALO:[["VP 420","75000"]]
+};
+
+function pilihGame(g){
+  gameDipilih=g;
+  pageGame.classList.add("hidden");
+  pageDiamond.classList.remove("hidden");
+  judulGame.innerText="Pilih Item - "+g;
+  diamond.innerHTML="<option value=''>Pilih</option>";
+  harga[g].forEach(x=>{
+    diamond.innerHTML+=`<option value="${x[0]}|${x[1]}">${x[0]} - Rp${x[1]}</option>`;
+  });
+  server.classList.toggle("hidden", g!=="ML");
+}
+
+function showSummary(){
+  const d=diamond.value.split("|");
+  summary.innerHTML=`Item: <b>${d[0]}</b><br>Harga: <b>Rp${d[1]}</b>`;
+  summary.classList.remove("hidden");
+}
+
+function kirimWA(){
+  if(!bukti.files.length){alert("Upload bukti pembayaran dulu!");return;}
+  const d=diamond.value.split("|");
+  let text=`ORDER ${gameDipilih}%0AItem: ${d[0]}%0AHarga: Rp${d[1]}%0AID: ${idgame.value}`;
+  if(gameDipilih==="ML") text+=`%0AServer: ${server.value}`;
+  text+=`%0ABukti: SUDAH DIUPLOAD`;
+  window.open(`https://wa.me/${wa}?text=${text}`);
+}
+</script>
+
+</body>
+</html>
